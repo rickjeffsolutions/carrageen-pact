@@ -1,0 +1,89 @@
+# CarrageenPact .gitignore
+# started this file properly after Kenji pushed his entire venv AGAIN
+# TODO: add pre-commit hook so this never happens (blocked since April 3)
+
+# === python ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+.eggs/
+*.egg-info/
+*.egg
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# 이거 지우지 마 — Saoirse가 쓴다
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# === node / frontend stuff ===
+node_modules/
+# npm debug logs are somehow always here
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm
+.yarn/cache
+.yarn/unplugged
+dist/
+.next/
+.nuxt/
+# why does parcel do this. WHY.
+.parcel-cache/
+*.tsbuildinfo
+
+# === rust (supply chain pricing engine, CR-2291) ===
+target/
+Cargo.lock
+# actually wait — keep Cargo.lock for binaries, remove for libs
+# TODO: ask Dmitri which one this is supposed to be
+**/*.rs.bk
+
+# === secrets / env — DO NOT TOUCH ===
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets.yml
+secrets.yaml
+# Fatima rotated the prod DB password on May 9, old .env files are floating around
+# не коммить их пожалуйста
+
+# === IDE cruft ===
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vim/
+
+# === misc project stuff ===
+logs/
+*.log
+tmp/
+temp/
+.cache/
+# seaweed price scraper dumps (these are huge, ask me how I know — JIRA-8827)
+data/raw/
+data/cache/
+uploads/
